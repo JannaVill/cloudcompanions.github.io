@@ -1,0 +1,1604 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CloudCompanions</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&amp;family=Fredoka+One&amp;display=swap" rel="stylesheet">
+  <style>
+    html, body {
+      height: 100%;
+    }
+
+    body {
+      box-sizing: border-box;
+    }
+    
+    * {
+      font-family: 'Quicksand', sans-serif;
+    }
+    
+    .font-display {
+      font-family: 'Fredoka One', cursive;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(2deg); }
+    }
+    
+    @keyframes bounce-pet {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-15px) scale(1.05); }
+    }
+    
+    @keyframes wiggle {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-8deg); }
+    }
+    
+    @keyframes wag {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(20deg); }
+    }
+    
+    @keyframes sparkle {
+      0%, 100% { opacity: 0; }
+      50% { opacity: 1; }
+    }
+    
+    @keyframes slideUp {
+      from {
+        transform: translateY(100%);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+    
+    @keyframes slideDown {
+      from {
+        transform: translateY(0);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(100%);
+        opacity: 0;
+      }
+    }
+    
+    @keyframes cloudDrift {
+      0% {
+        left: -200px;
+      }
+      100% {
+        left: 100%;
+      }
+    }
+    
+    .cloud-background {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+    
+    .cloud-element {
+      position: absolute;
+      opacity: 0.25;
+      animation: cloudDrift linear infinite;
+      white-space: nowrap;
+    }
+    
+    .cloud-element:nth-child(1) {
+      top: 8%;
+      animation-duration: 20s;
+      animation-delay: 0s;
+    }
+    
+    .cloud-element:nth-child(2) {
+      top: 22%;
+      animation-duration: 25s;
+      animation-delay: -5s;
+    }
+    
+    .cloud-element:nth-child(3) {
+      top: 38%;
+      animation-duration: 30s;
+      animation-delay: -10s;
+    }
+    
+    .cloud-element:nth-child(4) {
+      top: 55%;
+      animation-duration: 22s;
+      animation-delay: -8s;
+    }
+    
+    .cloud-element:nth-child(5) {
+      top: 70%;
+      animation-duration: 28s;
+      animation-delay: -15s;
+    }
+    
+    .pet-popup {
+      animation: slideUp 0.5s ease-out;
+    }
+    
+    .pet-popup.exit {
+      animation: slideDown 0.5s ease-in;
+    }
+    
+    .cloud-float {
+      animation: float 6s ease-in-out infinite;
+    }
+    
+    .pet-bounce {
+      animation: bounce-pet 2s ease-in-out infinite;
+    }
+    
+    .pet-ears {
+      animation: wiggle 0.8s ease-in-out infinite;
+      transform-origin: center bottom;
+    }
+    
+    .pet-tail {
+      animation: wag 0.6s ease-in-out infinite;
+      transform-origin: 5px 5px;
+    }
+    
+    .glass-card {
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+    
+    .cloud-card {
+      background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0.08) 100%);
+      backdrop-filter: blur(10px);
+      border-radius: 30px;
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+    
+    .dreamy-gradient {
+      background: linear-gradient(180deg, #87CEEB 0%, #ADD8E6 25%, #B0E0E6 50%, #87CEEB 75%, #ADD8E6 100%);
+    }
+    
+    .unfamiliar-word {
+      color: #0c2d6b;
+      font-weight: 700;
+      cursor: help;
+      position: relative;
+      transition: all 0.2s;
+    }
+    
+    .unfamiliar-word:hover {
+      text-shadow: 0 0 10px rgba(12, 45, 107, 0.6);
+    }
+    
+    .cloud-tooltip {
+      background: linear-gradient(135deg, rgba(100, 180, 255, 0.95) 0%, rgba(135, 206, 250, 0.95) 100%);
+      border-radius: 30px;
+      padding: 20px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+      max-width: 300px;
+      text-align: center;
+      position: fixed;
+      z-index: 50;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      color: #0c2d6b;
+    }
+    
+    .cloud-tooltip p:first-child {
+      font-weight: bold;
+      color: #0c2d6b;
+      margin-bottom: 8px;
+      font-size: 16px;
+    }
+    
+    .cloud-tooltip p:last-child {
+      color: #1e3a5f;
+      font-size: 14px;
+    }
+    
+    .star {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.8);
+      border-radius: 50%;
+      animation: sparkle 3s ease-in-out infinite;
+    }
+    
+    .avatar-box {
+      width: 80px;
+      height: 80px;
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      transition: all 0.3s;
+    }
+  </style>
+  <script src="https://cdn.tailwindcss.com/3.4.17" type="text/javascript"></script>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="/_sdk/element_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full overflow-auto dreamy-gradient text-blue-950">
+  <div id="app" class="min-h-full w-full relative">
+   <div class="cloud-background" id="cloud-background"></div>
+   <div id="stars" class="fixed inset-0 pointer-events-none"></div><!-- AUTH SCREEN -->
+   <div id="auth-screen" class="min-h-full flex flex-col items-center justify-center p-4 md:p-6 relative z-10 pt-12 md:pt-20">
+    <div class="text-center mb-8 md:mb-10 cloud-float">
+     <h1 class="font-display text-4xl md:text-5xl lg:text-6xl mb-2 bg-gradient-to-r from-blue-950 via-blue-800 to-blue-700 bg-clip-text text-transparent leading-tight">CloudCompanions</h1>
+     <p class="text-sm md:text-base text-blue-900 opacity-95">Welcome, Grade 12 learners</p>
+    </div>
+    <div id="auth-pet" class="mb-10 md:mb-12 pet-bounce w-32 h-32 md:w-48 md:h-48 flex items-center justify-center"></div>
+    <div class="flex flex-col sm:flex-row gap-4 w-full max-w-sm px-4"><button onclick="showSignUp()" class="flex-1 px-8 py-5 bg-gradient-to-br from-sky-400 to-blue-500 border-2 border-sky-300 rounded-full font-bold text-xl text-white shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1 active:scale-95 backdrop-blur-sm hover:from-sky-300 hover:to-blue-400">Sign Up</button> <button onclick="showLogin()" class="flex-1 px-8 py-5 bg-gradient-to-br from-blue-500 to-cyan-500 border-2 border-cyan-300 rounded-full font-bold text-xl text-white shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1 active:scale-95 backdrop-blur-sm hover:from-blue-400 hover:to-cyan-400">Log In</button>
+    </div>
+   </div><!-- SIGN UP MODAL -->
+   <div id="signup-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 hidden">
+    <div class="absolute inset-0 bg-black/40 backdrop-blur-sm" onclick="hideModals()"></div>
+    <div class="glass-card rounded-3xl p-8 max-w-md w-full relative z-10 max-h-[90vh] overflow-y-auto"><button onclick="hideModals()" class="absolute top-4 right-4 text-blue-900 hover:text-blue-950 text-2xl">×</button>
+     <h2 class="font-display text-3xl text-center mb-6 text-blue-950">Create Account</h2>
+     <form id="signup-form" onsubmit="handleSignUp(event)" class="space-y-4">
+      <div><label class="block text-sm text-blue-900 mb-2 font-semibold">Name</label> <input type="text" id="signup-name" required class="w-full px-4 py-3 rounded-xl bg-white/40 border border-white/60 focus:border-blue-700 focus:outline-none text-blue-950 placeholder-blue-700" placeholder="Your name">
+      </div>
+      <div><label class="block text-sm text-blue-900 mb-2 font-semibold">Email</label> <input type="email" id="signup-email" required class="w-full px-4 py-3 rounded-xl bg-white/40 border border-white/60 focus:border-blue-700 focus:outline-none text-blue-950 placeholder-blue-700" placeholder="your@email.com">
+      </div>
+      <div><label class="block text-sm text-blue-900 mb-2 font-semibold">Password</label> <input type="password" id="signup-password" required minlength="6" class="w-full px-4 py-3 rounded-xl bg-white/40 border border-white/60 focus:border-blue-700 focus:outline-none text-blue-950 placeholder-blue-700" placeholder="••••••••">
+      </div>
+      <div><label class="block text-sm text-blue-900 mb-2 font-semibold">I am a...</label>
+       <div class="flex gap-3"><button type="button" onclick="selectRole('student')" id="role-student" class="flex-1 py-3 rounded-xl border-2 border-white/60 text-blue-900 font-semibold hover:border-blue-700 hover:bg-white/30 transition-all">Student</button> <button type="button" onclick="selectRole('teacher')" id="role-teacher" class="flex-1 py-3 rounded-xl border-2 border-white/60 text-blue-900 font-semibold hover:border-blue-700 hover:bg-white/30 transition-all">Teacher</button>
+       </div>
+      </div>
+      <div id="room-code-section" class="hidden"><label class="block text-sm text-blue-900 mb-2 font-semibold">Teacher's Room Code</label> <input type="text" id="signup-room-code" maxlength="6" class="w-full px-4 py-3 rounded-xl bg-white/40 border border-white/60 focus:border-blue-700 focus:outline-none uppercase text-center text-blue-950 placeholder-blue-700" placeholder="Enter 6-digit code">
+       <p class="text-xs text-blue-800 mt-2 text-center">Ask your teacher for the room code</p>
+      </div>
+      <div id="pet-section" class="hidden"><label class="block text-sm text-blue-900 mb-3 font-semibold">Choose your pet companion</label>
+       <div id="pet-grid" class="grid grid-cols-3 gap-2 max-h-48 overflow-y-auto"></div>
+       <div id="pet-preview" class="mt-4 text-center hidden">
+        <div id="pet-display" class="w-20 h-20 mx-auto mb-2"></div><input type="text" id="pet-name" maxlength="12" class="w-full px-3 py-2 rounded-lg bg-white/40 border border-white/60 focus:border-blue-700 focus:outline-none text-center text-sm text-blue-950 placeholder-blue-700" placeholder="Name your pet!">
+       </div>
+      </div>
+      <div id="avatar-section" class="hidden"><label class="block text-sm text-blue-900 mb-3 font-semibold">Choose your avatar</label>
+       <div id="avatar-grid" class="grid grid-cols-3 gap-2"></div>
+      </div><button type="submit" id="signup-btn" class="w-full py-4 bg-gradient-to-r from-sky-500 to-blue-600 text-white rounded-xl font-semibold text-lg hover:from-sky-400 hover:to-blue-500 transition-all mt-6 shadow-lg">Create Account</button>
+     </form>
+     <div id="signup-error" class="mt-4 text-red-700 text-center hidden font-semibold"></div>
+    </div>
+   </div><!-- LOGIN MODAL -->
+   <div id="login-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 hidden">
+    <div class="absolute inset-0 bg-black/40 backdrop-blur-sm" onclick="hideModals()"></div>
+    <div class="glass-card rounded-3xl p-8 max-w-md w-full relative z-10"><button onclick="hideModals()" class="absolute top-4 right-4 text-blue-900 hover:text-blue-950 text-2xl">×</button>
+     <h2 class="font-display text-3xl text-center mb-6 text-blue-950">Welcome Back</h2>
+     <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4">
+      <div><label class="block text-sm text-blue-900 mb-2 font-semibold">Email</label> <input type="email" id="login-email" required class="w-full px-4 py-3 rounded-xl bg-white/40 border border-white/60 focus:border-blue-700 focus:outline-none text-blue-950 placeholder-blue-700" placeholder="your@email.com">
+      </div>
+      <div><label class="block text-sm text-blue-900 mb-2 font-semibold">Password</label> <input type="password" id="login-password" required class="w-full px-4 py-3 rounded-xl bg-white/40 border border-white/60 focus:border-blue-700 focus:outline-none text-blue-950 placeholder-blue-700" placeholder="••••••••">
+      </div><button type="submit" class="w-full py-4 bg-gradient-to-r from-blue-500 to-cyan-500 text-white rounded-xl font-semibold text-lg hover:from-blue-400 hover:to-cyan-400 transition-all mt-6 shadow-lg">Log In</button>
+     </form>
+     <div id="login-error" class="mt-4 text-red-700 text-center hidden font-semibold"></div>
+    </div>
+   </div><!-- TEACHER DASHBOARD -->
+   <div id="teacher-dashboard" class="min-h-full p-6 hidden">
+    <div class="glass-card rounded-2xl p-6 mb-6">
+     <div class="flex items-center justify-between">
+      <div class="flex items-center gap-4">
+       <div id="teacher-pet-display" class="w-24 h-24 avatar-box"></div>
+       <div>
+        <h2 class="font-display text-3xl text-blue-950" id="teacher-name">Teacher</h2>
+        <p class="text-sm text-blue-800 mt-2">Room Code: <span id="room-code" class="font-mono bg-sky-300/50 px-3 py-1 rounded font-bold text-blue-950">------</span></p>
+       </div>
+      </div><button onclick="logout()" class="px-6 py-2 bg-white/30 text-blue-900 rounded-xl hover:bg-white/50 transition-all font-semibold">Logout</button>
+     </div>
+    </div>
+    <div class="flex gap-2 mb-6 overflow-x-auto pb-2"><button onclick="switchTeacherTab('create')" data-tab="create" class="teacher-tab px-4 py-2 rounded-xl bg-sky-300/50 text-blue-950 whitespace-nowrap font-semibold">Create</button> <button onclick="switchTeacherTab('passages')" data-tab="passages" class="teacher-tab px-4 py-2 rounded-xl bg-white/30 text-blue-900 whitespace-nowrap font-semibold">Passages</button> <button onclick="switchTeacherTab('students')" data-tab="students" class="teacher-tab px-4 py-2 rounded-xl bg-white/30 text-blue-900 whitespace-nowrap font-semibold">Students</button> <button onclick="switchTeacherTab('analytics')" data-tab="analytics" class="teacher-tab px-4 py-2 rounded-xl bg-white/30 text-blue-900 whitespace-nowrap font-semibold">Analytics</button>
+    </div><!-- CREATE TAB -->
+    <div id="create-tab" class="teacher-tab-content">
+     <div class="glass-card rounded-2xl p-6 max-w-4xl">
+      <h3 class="font-display text-2xl mb-6 text-blue-950">Create Passage</h3>
+      <form onsubmit="createPassage(event)" class="space-y-6">
+       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div><label class="block text-sm text-blue-900 mb-2 font-semibold">Passage Title</label> <input type="text" id="passage-title" required class="w-full px-4 py-3 rounded-xl bg-white/40 border border-white/60 focus:border-blue-700 focus:outline-none text-blue-950 placeholder-blue-700" placeholder="Enter title">
+        </div>
+        <div><label class="block text-sm text-blue-900 mb-2 font-semibold">Date</label> <input type="date" id="passage-date" required class="w-full px-4 py-3 rounded-xl bg-white/40 border border-white/60 focus:border-blue-700 focus:outline-none text-blue-950">
+        </div>
+       </div>
+       <div><label class="block text-sm text-blue-900 mb-2 font-semibold">Passage Content</label> <textarea id="passage-content" required rows="6" class="w-full px-4 py-3 rounded-xl bg-white/40 border border-white/60 focus:border-blue-700 focus:outline-none text-blue-950 placeholder-blue-700 resize-none" placeholder="Enter the passage..."></textarea>
+       </div>
+       <div><label class="block text-sm text-blue-900 mb-2 font-semibold">Media URL (optional)</label> <input type="url" id="passage-media" class="w-full px-4 py-3 rounded-xl bg-white/40 border border-white/60 focus:border-blue-700 focus:outline-none text-blue-950 placeholder-blue-700" placeholder="https://...">
+       </div>
+       <div class="bg-white/20 rounded-xl p-4">
+        <div class="flex justify-between items-center mb-4"><label class="block text-sm text-blue-900 font-semibold">Unfamiliar Words</label> <button type="button" onclick="addWordRow()" class="px-3 py-1 bg-sky-300/60 text-blue-950 rounded-lg text-xs hover:bg-sky-300/80 transition-all font-semibold">+ Add Word</button>
+        </div>
+        <div id="words-container" class="space-y-2"></div>
+       </div>
+       <div class="bg-white/20 rounded-xl p-4">
+        <div class="flex justify-between items-center mb-4"><label class="block text-sm text-blue-900 font-semibold">Questions</label> <button type="button" onclick="addQuestionRow()" class="px-3 py-1 bg-sky-300/60 text-blue-950 rounded-lg text-xs hover:bg-sky-300/80 transition-all font-semibold">+ Add Question</button>
+        </div>
+        <div id="questions-container" class="space-y-4"></div>
+       </div><button type="submit" class="w-full py-4 bg-gradient-to-r from-sky-500 to-blue-600 text-white rounded-xl font-semibold text-lg hover:from-sky-400 hover:to-blue-500 transition-all shadow-lg">Create Passage</button>
+      </form>
+     </div>
+    </div><!-- PASSAGES TAB -->
+    <div id="passages-tab" class="teacher-tab-content hidden">
+     <div class="space-y-6">
+      <div class="glass-card rounded-2xl p-6">
+       <h3 class="font-display text-2xl mb-6 text-blue-950">📚 Ready-to-Deploy Passages (10-Day Series)</h3>
+       <p class="text-blue-800 text-sm mb-4">Select a date to deploy each passage. All content is ready to use!</p>
+       <div id="preloaded-passages" class="space-y-3 max-h-96 overflow-y-auto"></div>
+      </div>
+      <div class="glass-card rounded-2xl p-6">
+       <h3 class="font-display text-2xl mb-6 text-blue-950">Your Custom Passages</h3>
+       <div id="teacher-passages" class="space-y-3">
+        <p class="text-blue-800 text-center py-8">No custom passages created yet</p>
+       </div>
+      </div>
+     </div>
+    </div><!-- STUDENTS TAB -->
+    <div id="students-tab" class="teacher-tab-content hidden">
+     <div class="glass-card rounded-2xl p-6">
+      <h3 class="font-display text-2xl mb-6 text-blue-950">Your Students</h3>
+      <div id="teacher-students" class="space-y-3">
+       <p class="text-blue-800 text-center py-8">No students yet</p>
+      </div>
+     </div>
+    </div><!-- ANALYTICS TAB -->
+    <div id="analytics-tab" class="teacher-tab-content hidden">
+     <div class="glass-card rounded-2xl p-6 space-y-6">
+      <h3 class="font-display text-2xl text-blue-950">Class Analytics</h3>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+       <div class="bg-white/25 rounded-xl p-4 text-center">
+        <p class="text-3xl font-bold text-blue-950" id="analytics-students">0</p>
+        <p class="text-xs text-blue-800 mt-2">Total Students</p>
+       </div>
+       <div class="bg-white/25 rounded-xl p-4 text-center">
+        <p class="text-3xl font-bold text-blue-800" id="analytics-avg-score">0%</p>
+        <p class="text-xs text-blue-800 mt-2">Class Average</p>
+       </div>
+       <div class="bg-white/25 rounded-xl p-4 text-center">
+        <p class="text-3xl font-bold text-cyan-800" id="analytics-completions">0</p>
+        <p class="text-xs text-blue-800 mt-2">Total Completions</p>
+       </div>
+      </div>
+      <div>
+       <h4 class="font-semibold text-blue-900 mb-3">Student Performance by Passage</h4>
+       <div id="analytics-passages" class="space-y-2 max-h-96 overflow-y-auto">
+        <p class="text-blue-800 text-center text-sm">No data yet</p>
+       </div>
+      </div>
+      <div>
+       <h4 class="font-semibold text-blue-900 mb-3">Individual Student Stats</h4>
+       <div id="analytics-students-detail" class="space-y-3">
+        <p class="text-blue-800 text-center text-sm">No students yet</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div><!-- STUDENT DASHBOARD -->
+   <div id="student-dashboard" class="min-h-full p-6 hidden">
+    <div class="glass-card rounded-2xl p-6 mb-6">
+     <div class="flex items-center justify-between">
+      <div class="flex items-center gap-4">
+       <div id="student-pet-display" class="w-24 h-24"></div>
+       <div>
+        <h2 class="font-display text-3xl text-blue-950" id="student-name">Student</h2>
+        <p class="text-sm text-blue-800 mt-2">🔥 Streak: <span id="streak" class="font-bold text-orange-600">0</span></p>
+       </div>
+      </div><button onclick="logout()" class="px-6 py-2 bg-white/30 text-blue-900 rounded-xl hover:bg-white/50 transition-all font-semibold">Logout</button>
+     </div>
+    </div>
+    <div class="flex gap-2 mb-6 overflow-x-auto pb-2"><button onclick="switchStudentTab('passages')" data-tab="passages" class="student-tab px-4 py-2 rounded-xl bg-sky-300/50 text-blue-950 whitespace-nowrap font-semibold">Passages</button> <button onclick="switchStudentTab('pet')" data-tab="pet" class="student-tab px-4 py-2 rounded-xl bg-white/30 text-blue-900 whitespace-nowrap font-semibold">Pet</button> <button onclick="switchStudentTab('progress')" data-tab="progress" class="student-tab px-4 py-2 rounded-xl bg-white/30 text-blue-900 whitespace-nowrap font-semibold">Progress</button> <button onclick="switchStudentTab('vocabulary')" data-tab="vocabulary" class="student-tab px-4 py-2 rounded-xl bg-white/30 text-blue-900 whitespace-nowrap font-semibold">Vocabulary</button>
+    </div><!-- PASSAGES TAB STUDENT -->
+    <div id="passages-tab-student" class="student-tab-content">
+     <div id="student-passages" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      <p class="text-blue-800 text-center py-8 col-span-full">No passages available</p>
+     </div>
+    </div><!-- PET TAB STUDENT -->
+    <div id="pet-tab-student" class="student-tab-content hidden">
+     <div class="glass-card rounded-2xl p-8 text-center max-w-md mx-auto">
+      <div id="pet-large" class="w-48 h-48 mx-auto mb-6 pet-bounce"></div>
+      <h3 class="font-display text-2xl mb-2 text-blue-950" id="pet-large-name">Your Pet</h3>
+      <p id="pet-message" class="text-blue-800 mb-6 min-h-6">Your companion is here to support you!</p><button onclick="openRenameModal()" class="px-6 py-3 bg-sky-300/50 text-blue-950 hover:bg-sky-300/70 rounded-xl transition-all font-semibold">Rename Pet</button>
+     </div>
+    </div><!-- PROGRESS TAB STUDENT -->
+    <div id="progress-tab-student" class="student-tab-content hidden">
+     <div class="glass-card rounded-2xl p-6">
+      <h3 class="font-display text-2xl mb-6 text-blue-950">Your Progress</h3>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+       <div class="bg-white/25 rounded-xl p-4 text-center">
+        <p class="text-3xl font-bold text-blue-950" id="completed-count">0</p>
+        <p class="text-xs text-blue-800 mt-2">Completed</p>
+       </div>
+       <div class="bg-white/25 rounded-xl p-4 text-center">
+        <p class="text-3xl font-bold text-green-700" id="avg-score">0%</p>
+        <p class="text-xs text-blue-800 mt-2">Avg Score</p>
+       </div>
+       <div class="bg-white/25 rounded-xl p-4 text-center">
+        <p class="text-3xl font-bold text-orange-600" id="current-streak">0</p>
+        <p class="text-xs text-blue-800 mt-2">Streak</p>
+       </div>
+       <div class="bg-white/25 rounded-xl p-4 text-center">
+        <p class="text-3xl font-bold text-cyan-800" id="vocab-learned">0</p>
+        <p class="text-xs text-blue-800 mt-2">Words</p>
+       </div>
+      </div>
+      <h4 class="font-semibold mb-4 text-blue-900">Progress Map</h4>
+      <div id="progress-map" class="flex flex-wrap gap-3 justify-center"></div>
+     </div>
+    </div><!-- VOCABULARY TAB STUDENT -->
+    <div id="vocabulary-tab-student" class="student-tab-content hidden">
+     <div class="glass-card rounded-2xl p-6">
+      <h3 class="font-display text-2xl mb-6 text-blue-950">My Vocabulary</h3>
+      <div id="vocabulary-list" class="space-y-3">
+       <p class="text-blue-800 text-center py-8">Learn new words from passages!</p>
+      </div>
+     </div>
+    </div>
+   </div><!-- PASSAGE MODAL -->
+   <div id="passage-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 hidden">
+    <div class="absolute inset-0 bg-black/40 backdrop-blur-sm" onclick="closePassageModal()"></div>
+    <div class="glass-card rounded-3xl p-8 max-w-3xl w-full max-h-[90vh] overflow-y-auto relative z-10"><button onclick="closePassageModal()" class="absolute top-4 right-4 text-blue-900 hover:text-blue-950 text-2xl">×</button>
+     <h2 id="modal-title" class="font-display text-3xl mb-4 text-blue-950"></h2>
+     <div id="modal-media" class="mb-6 hidden"><img id="modal-img" class="w-full rounded-xl max-h-64 object-cover hidden" loading="lazy" onerror="this.style.display='none'">
+      <video id="modal-video" controls class="w-full rounded-xl max-h-64 hidden"></video>
+     </div>
+     <div id="modal-content" class="text-blue-950 leading-relaxed mb-8 text-lg"></div>
+     <div id="modal-questions" class="space-y-4 mb-6"></div><button id="submit-btn" onclick="submitAnswers()" class="w-full py-4 bg-gradient-to-r from-green-500 to-emerald-500 text-white rounded-xl font-semibold text-lg hover:from-green-400 hover:to-emerald-400 transition-all shadow-lg">Submit Answers</button>
+     <div id="results" class="hidden text-center mt-8">
+      <div id="result-score" class="text-5xl font-bold mb-4"></div>
+      <div id="result-message" class="text-xl text-blue-950 mb-4"></div>
+     </div>
+    </div>
+   </div><!-- RENAME MODAL -->
+   <div id="rename-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 hidden">
+    <div class="absolute inset-0 bg-black/40 backdrop-blur-sm" onclick="closeRenameModal()"></div>
+    <div class="glass-card rounded-3xl p-8 max-w-sm w-full text-center relative z-10"><button onclick="closeRenameModal()" class="absolute top-4 right-4 text-blue-900 hover:text-blue-950 text-2xl">×</button>
+     <h3 class="font-display text-2xl mb-4 text-blue-950">Rename Your Pet</h3>
+     <div id="rename-pet-preview" class="w-24 h-24 mx-auto mb-4"></div><input type="text" id="new-pet-name" maxlength="12" class="w-full px-4 py-3 rounded-xl bg-white/40 border border-white/60 focus:border-blue-700 focus:outline-none mb-4 text-center text-blue-950 placeholder-blue-700" placeholder="New name"> <button onclick="savePetName()" class="w-full py-3 bg-gradient-to-r from-sky-500 to-blue-600 text-white rounded-xl font-semibold hover:from-sky-400 hover:to-blue-500 transition-all shadow-lg">Save Name</button>
+    </div>
+   </div><!-- WORD TOOLTIP -->
+   <div id="word-tooltip" class="cloud-tooltip hidden"></div><!-- PET POPUP CONTAINER -->
+   <div id="pet-popup-container" class="fixed bottom-6 right-6 z-40"></div><!-- EMOTION MODAL -->
+   <div id="emotion-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 hidden">
+    <div class="absolute inset-0 bg-black/40 backdrop-blur-sm"></div>
+    <div class="glass-card rounded-3xl p-8 max-w-md w-full text-center relative z-10">
+     <div id="emotion-pet" class="w-32 h-32 mx-auto mb-4 pet-bounce"></div>
+     <h3 class="font-display text-2xl mb-4 text-blue-950">How do you feel?</h3>
+     <div class="flex justify-center gap-4 flex-wrap"><button onclick="submitEmotion('😊')" class="text-4xl p-3 hover:scale-125 transition-transform">😊</button> <button onclick="submitEmotion('🤔')" class="text-4xl p-3 hover:scale-125 transition-transform">🤔</button> <button onclick="submitEmotion('😐')" class="text-4xl p-3 hover:scale-125 transition-transform">😐</button> <button onclick="submitEmotion('😓')" class="text-4xl p-3 hover:scale-125 transition-transform">😓</button> <button onclick="submitEmotion('🎉')" class="text-4xl p-3 hover:scale-125 transition-transform">🎉</button>
+     </div>
+    </div>
+   </div>
+  </div>
+  <script>
+    // COMPLETE STATE MANAGEMENT
+    let currentUser = null;
+    let selectedRole = null;
+    let selectedPetId = null;
+    let selectedAvatar = null;
+    let users = JSON.parse(localStorage.getItem('cloudcompanions_users')) || {};
+    let passages = JSON.parse(localStorage.getItem('cloudcompanions_passages')) || {};
+    let completions = JSON.parse(localStorage.getItem('cloudcompanions_completions')) || {};
+    let classStudents = JSON.parse(localStorage.getItem('cloudcompanions_classstudents')) || {};
+    let currentPassage = null;
+    let currentAnswers = {};
+    let randomPopupInterval = null;
+
+    function saveUsers() { localStorage.setItem('cloudcompanions_users', JSON.stringify(users)); }
+    function savePassages() { localStorage.setItem('cloudcompanions_passages', JSON.stringify(passages)); }
+    function saveCompletions() { localStorage.setItem('cloudcompanions_completions', JSON.stringify(completions)); }
+    function saveClassStudents() { localStorage.setItem('cloudcompanions_classstudents', JSON.stringify(classStudents)); }
+
+    // PET DEFINITIONS
+    const studentPets = [
+      { id: 'luna', name: 'Luna', type: 'cat', colors: { primary: '#e879f9', secondary: '#ffffff', accent: '#fbbf24' } },
+      { id: 'max', name: 'Max', type: 'dog', colors: { primary: '#f59e0b', secondary: '#fcd34d', accent: '#7c2d12' } },
+      { id: 'coco', name: 'Coco', type: 'rabbit', colors: { primary: '#ec4899', secondary: '#fbcfe8', accent: '#831843' } },
+      { id: 'rusty', name: 'Rusty', type: 'fox', colors: { primary: '#dc2626', secondary: '#fca5a5', accent: '#7f1d1d' } },
+      { id: 'bruno', name: 'Bruno', type: 'bear', colors: { primary: '#92400e', secondary: '#b45309', accent: '#7c2d12' } },
+      { id: 'hoot', name: 'Hoot', type: 'owl', colors: { primary: '#7c3aed', secondary: '#fbbf24', accent: '#1e1b4b' } }
+    ];
+
+    const teacherAvatars = [
+      { id: 'prof1', symbol: '👩', bg: '#e879f9' },
+      { id: 'prof2', symbol: '👨', bg: '#60a5fa' },
+      { id: 'prof3', symbol: '🧑', bg: '#a78bfa' },
+      { id: 'prof4', symbol: '👩', bg: '#34d399' },
+      { id: 'prof5', symbol: '👨', bg: '#fbbf24' },
+      { id: 'prof6', symbol: '🧑', bg: '#f87171' }
+    ];
+
+    // PRELOADED PASSAGES
+    const preloadedPassages = [
+      { day: 1, title: "The Giver of Wisdom", subtitle: "Inspired by The Parable of the Blind Men and the Elephant", content: "In a small village known for its scholars, five students were tasked to describe a mysterious artifact kept inside the academy. Each was allowed to touch only one part of it. One claimed it was rigid and unyielding, another insisted it was curved and smooth, while the rest argued endlessly over their conclusions. Their debate grew heated, yet none realized that the artifact could only be understood as a whole.\n\nThe instructor observed silently, allowing the confusion to unfold. Only after the arguments subsided did he explain that knowledge gained in fragments often leads to distorted understanding. Wisdom, he said, requires patience, humility, and the willingness to accept perspectives beyond one's own.", words: { "Artifact": "an object made by humans, often with cultural or academic value.", "Distorted": "changed from the original meaning or form.", "Humility": "the quality of being modest and open to learning." }, questions: [{ q: "What caused the students' disagreement?", a: "They lacked interest", b: "They had only partial information", c: "The instructor misled them", d: "The artifact was broken", correct: "B" }, { q: "How did the instructor teach the lesson?", a: "By explaining immediately", b: "By letting confusion happen first", c: "By giving a test", d: "By removing the artifact", correct: "B" }, { q: "What does the artifact represent?", a: "A physical object only", b: "Complete knowledge", c: "Fragmented information", d: "Authority", correct: "C" }, { q: "How does this passage relate to academic research?", a: "Research needs only one source", b: "Opinions are more important than evidence", c: "Multiple perspectives are necessary", d: "Speed is more important than accuracy", correct: "C" }, { q: "What lesson should students apply?", a: "Argue what you think is right and true", b: "Avoid collaboration", c: "Consider different viewpoints", d: "Depend on assumptions", correct: "C" } ] },
+      { day: 2, title: "The Last Library", content: "In an era dominated by digital immediacy, the last physical library stood abandoned. Its shelves were layered with dust, yet within them rested centuries of human thought. A lone student entered, drawn by curiosity rather than obligation. As she read, she encountered ideas that required patience and reflection.\n\nThe student realized that learning is not always about speed. Some knowledge demands time, silence, and effort to be understood deeply.", words: { "Immediacy": "the quality of being quick or instant.", "Contemplation": "deep thinking." }, questions: [{ q: "What is the setting of the passage?", a: "A modern classroom", b: "A digital archive", c: "An abandoned library", d: "A bookstore", correct: "C" }, { q: "How does the student differ from others?", a: "She prefers technology", b: "She avoids reading", c: "She enters out of curiosity", d: "She is forced to read", correct: "C" }, { q: "What does the library symbolize?", a: "Old buildings", b: "Forgotten discipline and deep learning", c: "Useless knowledge", d: "Entertainment", correct: "B" }, { q: "How does the passage criticize modern learning?", a: "By rejecting technology", b: "By showing loss of patience and depth", c: "By praising speed", d: "By ignoring effort", correct: "B" }, { q: "What lesson can students apply?", a: "Learning should always be fast", b: "Reading is unnecessary", c: "Deep understanding takes time", d: "Libraries are outdated", correct: "C" } ] },
+      { day: 3, title: "The Choice of the Road", subtitle: "Inspired by The Road Not Taken", content: "At the end of senior year, a student stood before two academic paths. One was familiar and safe, chosen by many before. The other was uncertain and demanded courage. After careful thought, the student selected the less chosen path.\n\nLater in life, the student realized that choices shape growth and identity.", words: { "Deliberation": "careful thought before deciding.", "Forged": "formed through experience." }, questions: [{ q: "What do the two paths represent?", a: "Physical roads", b: "Academic choices", c: "School buildings", d: "Rules", correct: "B" }, { q: "How does the student decide?", a: "Quickly", b: "Without thinking", c: "Through reflection", d: "By copying others", correct: "C" }, { q: "What is the result of the choice?", a: "Regret only", b: "No change", c: "Personal growth", d: "Confusion", correct: "C" }, { q: "How is this similar to Frost's poem?", a: "It describes nature", b: "It focuses on travel", c: "It highlights choice and consequence", d: "It avoids symbolism", correct: "C" }, { q: "What lesson applies to students?", a: "Always follow others", b: "Avoid risks", c: "Thoughtful choices matter", d: "Decisions are meaningless", correct: "C" } ] },
+      { day: 4, title: "The Silent Classroom", content: "The classroom was quiet, not from boredom but from thinking. The teacher asked a question without an easy answer. Students felt uneasy, yet the silence pushed them to think critically.\n\nEventually, ideas emerged. Silence became a tool for learning.", words: { "Tentative": "unsure or not confident.", "Inquiry": "the act of asking questions." }, questions: [{ q: "What caused the silence?", a: "Fear", b: "Lack of interest", c: "Deep thinking", d: "Confusion only", correct: "C" }, { q: "How did students initially feel?", a: "Excited", b: "Comfortable", c: "Uneasy", d: "Confident", correct: "C" }, { q: "What does silence represent?", a: "Failure", b: "Disrespect", c: "Reflection", d: "Laziness", correct: "C" }, { q: "How does the teacher use silence?", a: "As punishment", b: "As a teaching strategy", c: "As distraction", d: "As avoidance", correct: "B" }, { q: "What lesson can be applied?", a: "Answers must be instant", b: "Thinking takes time", c: "Silence is negative", d: "Teachers should talk more", correct: "B" } ] },
+      { day: 5, title: "The Price of Convenience", content: "Modern life values convenience. Answers are summarized and effort is reduced. While this saves time, it weakens critical thinking. Without struggle, understanding becomes shallow.", words: { "Endurance": "ability to continue despite difficulty." }, questions: [{ q: "What does modern life value most?", a: "Difficulty", b: "Convenience", c: "Reflection", d: "Silence", correct: "B" }, { q: "How does convenience affect learning?", a: "It deepens understanding", b: "It weakens thinking", c: "It has no effect", d: "It improves memory only", correct: "B" }, { q: "What is lost without effort?", a: "Speed", b: "Time", c: "Deep understanding", d: "Access", correct: "C" }, { q: "How does the passage warn students?", a: "Avoid technology", b: "Reject school", c: "Balance ease with effort", d: "Ignore challenges", correct: "C" }, { q: "What habit should students develop?", a: "Skimming", b: "Memorizing only", c: "Critical engagement", d: "Avoiding questions", correct: "C" } ] },
+      { day: 6, title: "The Watcher of the City", content: "A watcher observed people rushing through the city. They chased success but rarely questioned its meaning. A child stopped and asked why people hurried if fulfillment was never reached.\n\nThe watcher realized wisdom often comes from simple questions.", words: { "Fulfilling": "making one satisfied or complete." }, questions: [{ q: "What are the people doing?", a: "Resting", b: "Reflecting", c: "Rushing", d: "Celebrating", correct: "C" }, { q: "How does the child differ?", a: "By running faster", b: "By asking questions", c: "By following adults", d: "By staying silent", correct: "B" }, { q: "What does rushing symbolize?", a: "Joy", b: "Wisdom", c: "Mindless pursuit", d: "Success", correct: "C" }, { q: "How is wisdom shown?", a: "Through authority", b: "Through simplicity", c: "Through speed", d: "Through wealth", correct: "B" }, { q: "What lesson is emphasized?", a: "Never question life", b: "Simplicity reveals truth", c: "Adults are wiser", d: "Success is guaranteed", correct: "B" } ] },
+      { day: 7, title: "The Weight of Words", content: "A careless sentence changed the meaning of a research paper. The writer learned that words carry responsibility. Precision is essential in academic writing.", words: { "Precision": "accuracy and exactness." }, questions: [{ q: "What caused the misunderstanding?", a: "Poor data", b: "Careless wording", c: "Missing sources", d: "Plagiarism", correct: "B" }, { q: "How are words described?", a: "Harmless", b: "Flexible", c: "Powerful", d: "Optional", correct: "C" }, { q: "What is required in academic writing?", a: "Speed", b: "Creativity only", c: "Precision", d: "Length", correct: "C" }, { q: "How does language affect research?", a: "It limits ideas", b: "It shapes meaning", c: "It replaces data", d: "It confuses readers always", correct: "B" }, { q: "What should students practice?", a: "Casual writing", b: "Accountability", c: "Guessing meanings", d: "Avoiding feedback", correct: "B" } ] },
+      { day: 8, title: "The Forgotten Experiment", content: "An experiment once considered a failure later became useful. The scientist recorded mistakes carefully, allowing others to learn from them.", words: { "Perseverance": "continued effort despite difficulty." }, questions: [{ q: "How was the experiment first viewed?", a: "Successful", b: "Important", c: "A failure", d: "Perfect", correct: "C" }, { q: "How did failure help progress?", a: "It ended research", b: "It taught valuable lessons", c: "It wasted effort", d: "It discouraged others", correct: "B" }, { q: "What attitude allowed growth?", a: "Perfectionism", b: "Perseverance", c: "Avoidance", d: "Pride", correct: "B" }, { q: "How is failure redefined?", a: "As weakness", b: "As useless", c: "As part of learning", d: "As punishment", correct: "C" }, { q: "What can students learn?", a: "Avoid mistakes", b: "Quit early", c: "Learn from errors", d: "Hide failures", correct: "C" } ] },
+      { day: 9, title: "The Measure of Intelligence", content: "Grades often measure only part of intelligence. Skills like creativity and resilience are harder to quantify but equally important.", words: { "Resilience": "ability to recover from difficulty." }, questions: [{ q: "What do grades measure?", a: "All abilities", b: "Only intelligence", c: "A limited part of ability", d: "Character", correct: "C" }, { q: "What skills are overlooked?", a: "Memory only", b: "Creativity and resilience", c: "Attendance", d: "Discipline", correct: "B" }, { q: "How is intelligence described?", a: "Simple", b: "Fixed", c: "Complex", d: "Measurable only", correct: "C" }, { q: "How does the passage challenge readers?", a: "To reject school", b: "To rethink intelligence", c: "To ignore grades", d: "To avoid effort", correct: "B" }, { q: "What view should students adopt?", a: "Grades define worth", b: "Intelligence is single", c: "Intelligence is diverse", d: "Numbers are final", correct: "C" } ] },
+      { day: 10, title: "Beyond the Text", content: "True comprehension goes beyond remembering details. It involves questioning ideas, connecting information, and applying learning to real life.", words: { "Engagement": "active involvement." }, questions: [{ q: "What is true comprehension?", a: "Memorization", b: "Skimming", c: "Active understanding", d: "Speed reading", correct: "C" }, { q: "How should readers interact with texts?", a: "Passively", b: "Actively", c: "Quickly", d: "Casually", correct: "B" }, { q: "What skill is emphasized?", a: "Guessing", b: "Copying", c: "Application", d: "Repetition", correct: "C" }, { q: "How does this redefine reading?", a: "As passive", b: "As dialogue", c: "As testing", d: "As entertainment", correct: "B" }, { q: "What practice improves comprehension?", a: "Avoiding questions", b: "Relying on summaries", c: "Engaging critically", d: "Reading less", correct: "C" } ] }
+    ];
+
+    // HELPER FUNCTIONS
+    function escapeHtml(text) {
+      const map = {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;'};
+      return text.replace(/[&<>"']/g, m => map[m]);
+    }
+
+    function createPetSVG(petId, size = 100, emotion = 'happy') {
+      const allPets = [...studentPets];
+      const pet = allPets.find(p => p.id === petId);
+      if (!pet) return `<div style="width:${size}px;height:${size}px;display:flex;align-items:center;justify-content:center;font-size:${size/2}px">🐾</div>`;
+
+      const c = pet.colors;
+      let eyes = '';
+      let mouth = '';
+      let blush = '';
+
+      if (emotion === 'happy' || emotion === 'excellent') {
+        eyes = '<circle cx="35" cy="42" r="8" fill="#fff"/><circle cx="35" cy="42" r="6" fill="#000"/><circle cx="37" cy="40" r="3" fill="#fff"/><circle cx="65" cy="42" r="8" fill="#fff"/><circle cx="65" cy="42" r="6" fill="#000"/><circle cx="67" cy="40" r="3" fill="#fff"/>';
+        mouth = '<path d="M 45 58 Q 50 65 55 58" stroke="#000" stroke-width="3" fill="none" stroke-linecap="round"/>';
+        blush = '<circle cx="20" cy="50" r="6" fill="#ff69b4" opacity="0.4"/><circle cx="80" cy="50" r="6" fill="#ff69b4" opacity="0.4"/>';
+      } else if (emotion === 'excited') {
+        eyes = '<circle cx="35" cy="38" r="9" fill="#fff"/><circle cx="35" cy="38" r="7" fill="#000"/><circle cx="37" cy="36" r="4" fill="#fff"/><circle cx="65" cy="38" r="9" fill="#fff"/><circle cx="65" cy="38" r="7" fill="#000"/><circle cx="67" cy="36" r="4" fill="#fff"/><circle cx="28" cy="28" r="4" fill="#ffd700"/><circle cx="72" cy="28" r="4" fill="#ffd700"/>';
+        mouth = '<path d="M 42 62 Q 50 70 58 62" stroke="#000" stroke-width="3.5" fill="none" stroke-linecap="round"/>';
+        blush = '<circle cx="18" cy="50" r="7" fill="#ff69b4" opacity="0.6"/><circle cx="82" cy="50" r="7" fill="#ff69b4" opacity="0.6"/>';
+      } else if (emotion === 'thinking') {
+        eyes = '<circle cx="35" cy="42" r="8" fill="#fff"/><circle cx="35" cy="42" r="6" fill="#000"/><circle cx="36" cy="40" r="2.5" fill="#fff"/><circle cx="65" cy="42" r="8" fill="#fff"/><circle cx="65" cy="42" r="6" fill="#000"/><circle cx="66" cy="40" r="2.5" fill="#fff"/><circle cx="25" cy="32" r="3" fill="#000" opacity="0.6"/>';
+        mouth = '<ellipse cx="50" cy="60" rx="6" ry="4" fill="#000" opacity="0.5"/>';
+        blush = '<circle cx="18" cy="50" r="5" fill="#ff69b4" opacity="0.3"/><circle cx="82" cy="50" r="5" fill="#ff69b4" opacity="0.3"/>';
+      } else if (emotion === 'encouraging') {
+        eyes = '<circle cx="35" cy="41" r="8" fill="#fff"/><circle cx="35" cy="41" r="6" fill="#000"/><circle cx="36" cy="39" r="3" fill="#fff"/><circle cx="65" cy="41" r="8" fill="#fff"/><circle cx="65" cy="41" r="6" fill="#000"/><circle cx="66" cy="39" r="3" fill="#fff"/>';
+        mouth = '<path d="M 48 60 Q 50 63 52 60" stroke="#000" stroke-width="2.5" fill="none" stroke-linecap="round"/>';
+        blush = '<circle cx="20" cy="50" r="5" fill="#ff69b4" opacity="0.35"/><circle cx="80" cy="50" r="5" fill="#ff69b4" opacity="0.35"/>';
+      }
+
+      if (pet.type === 'cat') {
+        return `<svg width="${size}" height="${size}" viewBox="0 0 100 100" style="filter:drop-shadow(0 4px 12px rgba(135,206,235,0.8))"><ellipse cx="50" cy="72" rx="32" ry="25" fill="${c.primary}"/><circle cx="50" cy="42" r="28" fill="${c.primary}"/><polygon points="28,18 20,5 32,22" fill="${c.primary}" class="pet-ears"/><polygon points="28,18 24,10 30,20" fill="${c.secondary}"/><polygon points="72,18 80,5 68,22" fill="${c.primary}" class="pet-ears" style="transform-origin:72px 18px"/><polygon points="72,18 76,10 70,20" fill="${c.secondary}"/>${eyes}<ellipse cx="50" cy="52" rx="4" ry="5" fill="#ff69b4"/>${mouth}<line x1="30" y1="50" x2="18" y2="48" stroke="#000" stroke-width="1.5" stroke-linecap="round"/><line x1="30" y1="55" x2="18" y2="56" stroke="#000" stroke-width="1.5" stroke-linecap="round"/><line x1="70" y1="50" x2="82" y2="48" stroke="#000" stroke-width="1.5" stroke-linecap="round"/><line x1="70" y1="55" x2="82" y2="56" stroke="#000" stroke-width="1.5" stroke-linecap="round"/>${blush}<path d="M 25 75 Q 10 78 8 60" stroke="${c.primary}" stroke-width="6" fill="none" stroke-linecap="round" class="pet-tail"/></svg>`;
+      } else if (pet.type === 'dog') {
+        return `<svg width="${size}" height="${size}" viewBox="0 0 100 100" style="filter:drop-shadow(0 4px 12px rgba(245,158,11,0.6))"><ellipse cx="50" cy="72" rx="32" ry="26" fill="${c.primary}"/><circle cx="50" cy="42" r="28" fill="${c.primary}"/><ellipse cx="28" cy="24" rx="12" ry="22" fill="${c.primary}" class="pet-ears"/><ellipse cx="28" cy="26" rx="7" ry="16" fill="${c.secondary}"/><ellipse cx="72" cy="24" rx="12" ry="22" fill="${c.primary}" class="pet-ears" style="transform-origin:72px 24px"/><ellipse cx="72" cy="26" rx="7" ry="16" fill="${c.secondary}"/>${eyes}<ellipse cx="50" cy="54" rx="6" ry="7" fill="#000"/>${mouth}<ellipse cx="50" cy="68" rx="5" ry="4" fill="#ff69b4"/>${blush}<path d="M 75 75 Q 92 78 95 60" stroke="${c.primary}" stroke-width="7" fill="none" stroke-linecap="round" class="pet-tail"/></svg>`;
+      } else if (pet.type === 'rabbit') {
+        return `<svg width="${size}" height="${size}" viewBox="0 0 100 100" style="filter:drop-shadow(0 4px 12px rgba(236,72,153,0.6))"><ellipse cx="50" cy="75" rx="30" ry="24" fill="${c.primary}"/><circle cx="50" cy="45" r="26" fill="${c.primary}"/><ellipse cx="38" cy="8" rx="9" ry="26" fill="${c.primary}" class="pet-ears"/><ellipse cx="38" cy="14" rx="5" ry="20" fill="${c.secondary}"/><ellipse cx="62" cy="8" rx="9" ry="26" fill="${c.primary}" class="pet-ears" style="transform-origin:62px 8px"/><ellipse cx="62" cy="14" rx="5" ry="20" fill="${c.secondary}"/>${eyes}<circle cx="50" cy="54" r="4" fill="#ff69b4"/>${mouth}<circle cx="50" cy="88" r="8" fill="${c.secondary}" stroke="${c.primary}" stroke-width="2"/>${blush}</svg>`;
+      } else if (pet.type === 'fox') {
+        return `<svg width="${size}" height="${size}" viewBox="0 0 100 100" style="filter:drop-shadow(0 4px 12px rgba(220,38,38,0.6))"><ellipse cx="50" cy="72" rx="32" ry="26" fill="${c.primary}"/><circle cx="50" cy="42" r="28" fill="${c.primary}"/><polygon points="28,16 18,2 32,24" fill="${c.primary}" class="pet-ears"/><polygon points="28,18 24,8 30,22" fill="${c.secondary}"/><polygon points="72,16 82,2 68,24" fill="${c.primary}" class="pet-ears" style="transform-origin:72px 16px"/><polygon points="72,18 76,8 70,22" fill="${c.secondary}"/>${eyes}<circle cx="50" cy="54" r="5" fill="#000"/>${mouth}${blush}<path d="M 75 72 Q 92 75 94 55" stroke="${c.primary}" stroke-width="7" fill="none" stroke-linecap="round" class="pet-tail"/></svg>`;
+      } else if (pet.type === 'bear') {
+        return `<svg width="${size}" height="${size}" viewBox="0 0 100 100" style="filter:drop-shadow(0 4px 12px rgba(146,64,14,0.6))"><ellipse cx="50" cy="74" rx="34" ry="28" fill="${c.primary}"/><circle cx="50" cy="42" r="32" fill="${c.primary}"/><circle cx="28" cy="18" r="12" fill="${c.primary}" class="pet-ears"/><circle cx="28" cy="18" r="7" fill="${c.secondary}"/><circle cx="72" cy="18" r="12" fill="${c.primary}" class="pet-ears" style="transform-origin:72px 18px"/><circle cx="72" cy="18" r="7" fill="${c.secondary}"/>${eyes}<circle cx="50" cy="56" r="6" fill="#000"/>${mouth}${blush}<ellipse cx="50" cy="75" rx="8" ry="6" fill="${c.secondary}"/></svg>`;
+      } else if (pet.type === 'owl') {
+        return `<svg width="${size}" height="${size}" viewBox="0 0 100 100" style="filter:drop-shadow(0 4px 12px rgba(124,58,237,0.6))"><ellipse cx="50" cy="65" rx="30" ry="35" fill="${c.primary}"/><circle cx="50" cy="42" r="28" fill="${c.primary}"/><circle cx="35" cy="42" r="12" fill="${c.secondary}"/><circle cx="35" cy="42" r="9" fill="#fff"/><circle cx="35" cy="42" r="6" fill="#000"/><circle cx="36" cy="40" r="2.5" fill="#fff"/><circle cx="65" cy="42" r="12" fill="${c.secondary}"/><circle cx="65" cy="42" r="9" fill="#fff"/><circle cx="65" cy="42" r="6" fill="#000"/><circle cx="66" cy="40" r="2.5" fill="#fff"/><polygon points="50,56 46,62 54,62" fill="${c.accent}"/>${mouth}<path d="M 25 65 Q 20 70 22 80" stroke="${c.accent}" stroke-width="2" fill="none" opacity="0.5"/><path d="M 75 65 Q 80 70 78 80" stroke="${c.accent}" stroke-width="2" fill="none" opacity="0.5"/></svg>`;
+      }
+      return '';
+    }
+
+    function createCloudSVG(variation = 0) {
+      const sizes = [
+        { width: 200, height: 80 },
+        { width: 250, height: 100 },
+        { width: 180, height: 70 },
+        { width: 220, height: 90 }
+      ];
+      const size = sizes[variation % sizes.length];
+      const opacity = 0.5 + (Math.random() * 0.3);
+      
+      return `<svg width="${size.width}" height="${size.height}" viewBox="0 0 200 80" style="filter: drop-shadow(0 2px 8px rgba(0,0,0,0.1)); opacity: ${opacity}"><defs><linearGradient id="cloudGrad${variation}" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:#ffffff;stop-opacity:0.95" /><stop offset="100%" style="stop-color:#f0f4f8;stop-opacity:0.8" /></linearGradient></defs><ellipse cx="50" cy="50" rx="45" ry="35" fill="url(#cloudGrad${variation})" /><ellipse cx="100" cy="45" rx="55" ry="40" fill="url(#cloudGrad${variation})" /><ellipse cx="150" cy="50" rx="45" ry="35" fill="url(#cloudGrad${variation})" /><ellipse cx="75" cy="65" rx="40" ry="30" fill="url(#cloudGrad${variation})" /><ellipse cx="125" cy="65" rx="40" ry="30" fill="url(#cloudGrad${variation})" /></svg>`;
+    }
+
+    function createCloudBackground() {
+      const container = document.getElementById('cloud-background');
+      for (let i = 0; i < 5; i++) {
+        const cloud = document.createElement('div');
+        cloud.className = 'cloud-element';
+        cloud.innerHTML = createCloudSVG(i);
+        container.appendChild(cloud);
+      }
+    }
+
+    function renderAuthPet() {
+      const pet = studentPets[Math.floor(Math.random() * studentPets.length)];
+      const petSVG = createPetSVG(pet.id, 200, 'happy');
+      document.getElementById('auth-pet').innerHTML = petSVG;
+    }
+
+    function createStars() {
+      const container = document.getElementById('stars');
+      for (let i = 0; i < 50; i++) {
+        const star = document.createElement('div');
+        star.className = 'star';
+        star.style.left = Math.random() * 100 + '%';
+        star.style.top = Math.random() * 100 + '%';
+        star.style.animationDelay = Math.random() * 3 + 's';
+        container.appendChild(star);
+      }
+    }
+
+    // INITIALIZE
+    createStars();
+    createCloudBackground();
+    renderAuthPet();
+
+    // AUTH FUNCTIONS
+    function showSignUp() {
+      document.getElementById('signup-modal').classList.remove('hidden');
+      generatePetGrid();
+      generateAvatarGrid();
+    }
+
+    function showLogin() {
+      document.getElementById('login-modal').classList.remove('hidden');
+    }
+
+    function hideModals() {
+      document.getElementById('signup-modal').classList.add('hidden');
+      document.getElementById('login-modal').classList.add('hidden');
+      document.getElementById('signup-error').classList.add('hidden');
+      document.getElementById('login-error').classList.add('hidden');
+    }
+
+    function selectRole(role) {
+      selectedRole = role;
+      document.getElementById('role-student').classList.toggle('border-blue-700', role === 'student');
+      document.getElementById('role-teacher').classList.toggle('border-blue-700', role === 'teacher');
+      document.getElementById('room-code-section').classList.toggle('hidden', role !== 'student');
+      document.getElementById('pet-section').classList.toggle('hidden', role !== 'student');
+      document.getElementById('avatar-section').classList.toggle('hidden', role !== 'teacher');
+    }
+
+    function generatePetGrid() {
+      const grid = document.getElementById('pet-grid');
+      grid.innerHTML = studentPets.map(pet => `
+        <button type="button" onclick="selectPet('${pet.id}')" id="pet-${pet.id}" class="p-2 rounded-xl border-2 border-white/40 text-blue-900 hover:border-blue-700 transition-all flex flex-col items-center gap-1">
+          <div style="width:48px;height:48px">${createPetSVG(pet.id, 48, 'happy')}</div>
+          <span class="text-xs font-semibold">${pet.name}</span>
+        </button>
+      `).join('');
+    }
+
+    function generateAvatarGrid() {
+      const grid = document.getElementById('avatar-grid');
+      grid.innerHTML = teacherAvatars.map((avatar, i) => `
+        <button type="button" onclick="selectAvatar('${avatar.id}')" id="avatar-${i}" class="p-3 rounded-xl border-2 border-white/40 hover:border-blue-700 transition-all avatar-box" style="background-color: ${avatar.bg}33">
+          <span class="text-3xl">${avatar.symbol}</span>
+        </button>
+      `).join('');
+    }
+
+    function selectPet(petId) {
+      selectedPetId = petId;
+      const pet = studentPets.find(p => p.id === petId);
+      document.querySelectorAll('[id^="pet-"]').forEach(btn => btn.classList.remove('border-blue-700', 'bg-sky-300/30'));
+      document.getElementById(`pet-${petId}`).classList.add('border-blue-700', 'bg-sky-300/30');
+      document.getElementById('pet-display').innerHTML = createPetSVG(petId, 80, 'happy');
+      document.getElementById('pet-name').value = pet.name;
+      document.getElementById('pet-preview').classList.remove('hidden');
+    }
+
+    function selectAvatar(avatarId) {
+      selectedAvatar = avatarId;
+      teacherAvatars.forEach((avatar, i) => {
+        const btn = document.getElementById(`avatar-${i}`);
+        btn.classList.toggle('border-blue-700', avatar.id === avatarId);
+        btn.classList.toggle('bg-sky-300/30', avatar.id === avatarId);
+      });
+    }
+
+    function handleSignUp(e) {
+      e.preventDefault();
+      const name = document.getElementById('signup-name').value.trim();
+      const email = document.getElementById('signup-email').value.trim().toLowerCase();
+      const password = document.getElementById('signup-password').value;
+      const error = document.getElementById('signup-error');
+
+      if (!selectedRole) {
+        error.textContent = 'Please select your role';
+        error.classList.remove('hidden');
+        return;
+      }
+
+      if (selectedRole === 'student' && !selectedPetId) {
+        error.textContent = 'Please choose your pet';
+        error.classList.remove('hidden');
+        return;
+      }
+
+      if (selectedRole === 'teacher' && !selectedAvatar) {
+        error.textContent = 'Please choose your avatar';
+        error.classList.remove('hidden');
+        return;
+      }
+
+      if (users[email]) {
+        error.textContent = 'Email already registered';
+        error.classList.remove('hidden');
+        return;
+      }
+
+      let teacherEmail = null;
+      if (selectedRole === 'student') {
+        const roomCode = document.getElementById('signup-room-code').value.trim().toUpperCase();
+        if (!roomCode) {
+          error.textContent = 'Please enter teacher\'s room code';
+          error.classList.remove('hidden');
+          return;
+        }
+        
+        const teacher = Object.values(users).find(u => u.roomCode === roomCode && u.role === 'teacher');
+        if (!teacher) {
+          error.textContent = 'Room code not found. Check with your teacher!';
+          error.classList.remove('hidden');
+          return;
+        }
+        teacherEmail = teacher.email;
+      }
+
+      const roomCode = selectedRole === 'teacher' ? generateRoomCode() : '';
+      const petName = selectedRole === 'student' ? document.getElementById('pet-name').value.trim() : '';
+      const selectedAvatarObj = selectedRole === 'teacher' ? teacherAvatars.find(a => a.id === selectedAvatar) : null;
+
+      users[email] = {
+        name, email, password,
+        role: selectedRole,
+        avatar: selectedRole === 'teacher' ? selectedAvatarObj : '',
+        pet: selectedRole === 'student' ? selectedPetId : '',
+        petName: selectedRole === 'student' ? petName : '',
+        roomCode,
+        teacherEmail: selectedRole === 'student' ? teacherEmail : null,
+        streak: 0,
+        vocabulary: []
+      };
+
+      if (selectedRole === 'student' && teacherEmail) {
+        if (!classStudents[teacherEmail]) classStudents[teacherEmail] = [];
+        if (!classStudents[teacherEmail].includes(email)) {
+          classStudents[teacherEmail].push(email);
+        }
+      }
+
+      saveUsers();
+      saveClassStudents();
+      hideModals();
+      loginUser(email);
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value.trim().toLowerCase();
+      const password = document.getElementById('login-password').value;
+      const error = document.getElementById('login-error');
+
+      const user = users[email];
+      if (!user || user.password !== password) {
+        error.textContent = 'Invalid email or password';
+        error.classList.remove('hidden');
+        return;
+      }
+
+      hideModals();
+      loginUser(email);
+    }
+
+    function loginUser(email) {
+      currentUser = users[email];
+      document.getElementById('auth-screen').classList.add('hidden');
+      
+      if (currentUser.role === 'teacher') {
+        showTeacherDashboard();
+      } else {
+        showStudentDashboard();
+      }
+    }
+
+    function logout() {
+      currentUser = null;
+      selectedRole = null;
+      selectedPetId = null;
+      selectedAvatar = null;
+      stopRandomPopups();
+      document.getElementById('auth-screen').classList.remove('hidden');
+      document.getElementById('teacher-dashboard').classList.add('hidden');
+      document.getElementById('student-dashboard').classList.add('hidden');
+      renderAuthPet();
+    }
+
+    function generateRoomCode() {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let code = '';
+      for (let i = 0; i < 6; i++) code += chars.charAt(Math.floor(Math.random() * chars.length));
+      return code;
+    }
+
+    // TEACHER DASHBOARD
+    function showTeacherDashboard() {
+      document.getElementById('teacher-name').textContent = currentUser.name;
+      document.getElementById('room-code').textContent = currentUser.roomCode;
+      const avatarDisplay = document.getElementById('teacher-pet-display');
+      const avatarObj = currentUser.avatar;
+      avatarDisplay.style.background = avatarObj.bg + '33';
+      avatarDisplay.innerHTML = `<span class="text-5xl">${avatarObj.symbol}</span>`;
+      document.getElementById('teacher-dashboard').classList.remove('hidden');
+      renderPreloadedPassages();
+      renderTeacherPassages();
+    }
+
+    function switchTeacherTab(tab) {
+      document.querySelectorAll('.teacher-tab').forEach(t => {
+        t.classList.toggle('bg-sky-300/50', t.dataset.tab === tab);
+        t.classList.toggle('bg-white/30', t.dataset.tab !== tab);
+      });
+      document.querySelectorAll('.teacher-tab-content').forEach(c => c.classList.add('hidden'));
+      document.getElementById(tab + '-tab').classList.remove('hidden');
+      
+      if (tab === 'students') renderTeacherStudents();
+      if (tab === 'analytics') updateAnalytics();
+    }
+
+    function addWordRow() {
+      const container = document.getElementById('words-container');
+      const row = document.createElement('div');
+      row.className = 'flex gap-2 items-end';
+      row.innerHTML = `
+        <input type="text" placeholder="Word" class="flex-1 px-3 py-2 rounded-lg bg-white/40 border border-white/60 focus:border-blue-700 focus:outline-none text-sm text-blue-950 placeholder-blue-700" data-word>
+        <input type="text" placeholder="Meaning" class="flex-1 px-3 py-2 rounded-lg bg-white/40 border border-white/60 focus:border-blue-700 focus:outline-none text-sm text-blue-950 placeholder-blue-700" data-meaning>
+        <button type="button" onclick="this.parentElement.remove()" class="px-3 py-2 bg-red-400/50 hover:bg-red-400/70 rounded-lg text-xs text-blue-900 font-semibold">✕</button>
+      `;
+      container.appendChild(row);
+    }
+
+    function addQuestionRow() {
+      const container = document.getElementById('questions-container');
+      const row = document.createElement('div');
+      row.className = 'bg-white/20 rounded-lg p-4 border border-white/30 space-y-3';
+      row.innerHTML = `
+        <div>
+          <input type="text" placeholder="Question" class="w-full px-3 py-2 rounded-lg bg-white/40 border border-white/60 focus:border-blue-700 focus:outline-none text-sm text-blue-950 placeholder-blue-700" data-question>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <input type="text" placeholder="Option A" class="px-3 py-2 rounded-lg bg-white/40 border border-white/60 focus:border-blue-700 focus:outline-none text-sm text-blue-950 placeholder-blue-700" data-option-a>
+          <input type="text" placeholder="Option B" class="px-3 py-2 rounded-lg bg-white/40 border border-white/60 focus:border-blue-700 focus:outline-none text-sm text-blue-950 placeholder-blue-700" data-option-b>
+          <input type="text" placeholder="Option C" class="px-3 py-2 rounded-lg bg-white/40 border border-white/60 focus:border-blue-700 focus:outline-none text-sm text-blue-950 placeholder-blue-700" data-option-c>
+          <input type="text" placeholder="Option D" class="px-3 py-2 rounded-lg bg-white/40 border border-white/60 focus:border-blue-700 focus:outline-none text-sm text-blue-950 placeholder-blue-700" data-option-d>
+        </div>
+        <div class="flex items-center justify-between">
+          <label class="text-xs text-blue-900 font-semibold">Correct:</label>
+          <select class="px-3 py-2 rounded-lg bg-white/40 border border-white/60 focus:border-blue-700 focus:outline-none text-sm text-blue-950" data-correct>
+            <option>A</option>
+            <option>B</option>
+            <option>C</option>
+            <option>D</option>
+          </select>
+          <button type="button" onclick="this.closest('[data-question-row]').remove()" class="px-3 py-2 bg-red-400/50 hover:bg-red-400/70 rounded-lg text-xs text-blue-900 font-semibold">Delete</button>
+        </div>
+      `;
+      row.setAttribute('data-question-row', '');
+      container.appendChild(row);
+    }
+
+    function createPassage(e) {
+      e.preventDefault();
+      const title = document.getElementById('passage-title').value.trim();
+      const date = document.getElementById('passage-date').value;
+      const content = document.getElementById('passage-content').value.trim();
+      const media = document.getElementById('passage-media').value.trim();
+
+      const words = {};
+      document.querySelectorAll('#words-container > div').forEach(row => {
+        const word = row.querySelector('[data-word]')?.value.trim();
+        const meaning = row.querySelector('[data-meaning]')?.value.trim();
+        if (word && meaning) words[word] = meaning;
+      });
+
+      const questions = [];
+      document.querySelectorAll('[data-question-row]').forEach(row => {
+        const q = row.querySelector('[data-question]')?.value.trim();
+        const a = row.querySelector('[data-option-a]')?.value.trim();
+        const b = row.querySelector('[data-option-b]')?.value.trim();
+        const c = row.querySelector('[data-option-c]')?.value.trim();
+        const d = row.querySelector('[data-option-d]')?.value.trim();
+        const correct = row.querySelector('[data-correct]')?.value || 'A';
+        if (q && a && b && c && d) questions.push({ q, a, b, c, d, correct });
+      });
+
+      if (!title || !date || !content || questions.length === 0) return;
+
+      const id = Date.now().toString();
+      passages[id] = { id, teacher: currentUser.email, title, date, content, media, words, questions };
+
+      document.getElementById('passage-title').value = '';
+      document.getElementById('passage-date').value = '';
+      document.getElementById('passage-content').value = '';
+      document.getElementById('passage-media').value = '';
+      document.getElementById('words-container').innerHTML = '';
+      document.getElementById('questions-container').innerHTML = '';
+      
+      savePassages();
+      switchTeacherTab('passages');
+      renderTeacherPassages();
+    }
+
+    function renderTeacherPassages() {
+      const list = document.getElementById('teacher-passages');
+      const userPassages = Object.values(passages).filter(p => p.teacher === currentUser.email);
+      
+      if (userPassages.length === 0) {
+        list.innerHTML = '<p class="text-blue-800 text-center py-8">No custom passages created yet</p>';
+        return;
+      }
+
+      list.innerHTML = userPassages.map(p => `
+        <div class="bg-white/20 rounded-xl p-4 flex justify-between items-center">
+          <div>
+            <h4 class="font-semibold text-blue-900">${escapeHtml(p.title)}</h4>
+            <p class="text-xs text-blue-800 mt-1">${p.date} • ${p.questions.length} questions</p>
+          </div>
+          <button onclick="deletePassage('${p.id}')" class="px-3 py-1 bg-red-400/50 hover:bg-red-400/70 text-blue-900 rounded text-sm transition-all font-semibold">Delete</button>
+        </div>
+      `).join('');
+    }
+
+    function renderPreloadedPassages() {
+      const container = document.getElementById('preloaded-passages');
+      container.innerHTML = preloadedPassages.map((p, idx) => `
+        <div class="bg-white/20 rounded-xl p-4 border border-white/30 hover:border-blue-700/50 transition-all">
+          <div class="flex items-center justify-between gap-4">
+            <div class="flex-1">
+              <div class="flex items-center gap-2 mb-2">
+                <span class="text-2xl">📖</span>
+                <h4 class="font-semibold text-blue-900">Day ${p.day}: ${p.title}</h4>
+              </div>
+              ${p.subtitle ? `<p class="text-xs text-blue-800 italic mb-2">${p.subtitle}</p>` : ''}
+              <p class="text-xs text-blue-800">${p.questions.length} questions • ${Object.keys(p.words).length} vocabulary words</p>
+            </div>
+            <div class="flex flex-col gap-2">
+              <input type="date" class="px-3 py-2 rounded-lg bg-sky-300/50 border border-blue-600/40 focus:border-blue-700 focus:outline-none text-sm text-blue-950" id="date-day${p.day}" min="${new Date().toISOString().split('T')[0]}">
+              <button onclick="deployPreloadedPassage(${idx}, document.getElementById('date-day${p.day}').value)" class="px-4 py-2 bg-gradient-to-r from-green-500 to-emerald-500 text-white rounded-lg text-sm font-semibold hover:from-green-400 hover:to-emerald-400 transition-all shadow-lg whitespace-nowrap">Deploy</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function deployPreloadedPassage(idx, selectedDate) {
+      if (!selectedDate) {
+        const errorDiv = document.createElement('div');
+        errorDiv.className = 'fixed bottom-6 left-6 bg-red-500/80 text-white px-4 py-3 rounded-xl text-sm font-semibold';
+        errorDiv.textContent = 'Please select a date';
+        document.body.appendChild(errorDiv);
+        setTimeout(() => errorDiv.remove(), 3000);
+        return;
+      }
+
+      const passage = preloadedPassages[idx];
+      const id = Date.now().toString();
+      
+      passages[id] = {
+        id,
+        teacher: currentUser.email,
+        title: passage.title,
+        date: selectedDate,
+        content: passage.content,
+        media: '',
+        words: passage.words,
+        questions: passage.questions
+      };
+
+      savePassages();
+      renderPreloadedPassages();
+      renderTeacherPassages();
+      
+      const successDiv = document.createElement('div');
+      successDiv.className = 'fixed bottom-6 left-6 bg-green-500/80 text-white px-4 py-3 rounded-xl text-sm font-semibold';
+      successDiv.textContent = '✓ Passage deployed!';
+      document.body.appendChild(successDiv);
+      setTimeout(() => successDiv.remove(), 3000);
+    }
+
+    function deletePassage(id) {
+      delete passages[id];
+      savePassages();
+      renderTeacherPassages();
+    }
+
+    function renderTeacherStudents() {
+      const list = document.getElementById('teacher-students');
+      const studentEmails = classStudents[currentUser.email] || [];
+      
+      if (studentEmails.length === 0) {
+        list.innerHTML = '<p class="text-blue-800 text-center py-8">No students yet</p>';
+        return;
+      }
+
+      list.innerHTML = studentEmails.map(studentEmail => {
+        const student = users[studentEmail];
+        const studentCompletions = completions[studentEmail] || [];
+        const avgScore = studentCompletions.length ? Math.round(studentCompletions.reduce((sum, c) => sum + c.score, 0) / studentCompletions.length) : 0;
+        
+        return `
+          <div class="bg-white/20 rounded-xl p-4">
+            <div class="flex items-start gap-3">
+              <div>${createPetSVG(student.pet, 48, 'happy')}</div>
+              <div class="flex-1">
+                <h4 class="font-semibold text-blue-900">${escapeHtml(student.petName || student.name)}</h4>
+                <p class="text-xs text-blue-800 mt-1">Score: ${avgScore}% • Completed: ${studentCompletions.length}</p>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateAnalytics() {
+      const studentEmails = classStudents[currentUser.email] || [];
+      const allCompletions = Object.values(completions).flat();
+      const passagesData = {};
+      
+      Object.values(passages).filter(p => p.teacher === currentUser.email).forEach(p => {
+        passagesData[p.id] = { title: p.title, scores: [], totalQuestions: p.questions.length };
+      });
+
+      allCompletions.forEach(c => {
+        if (passagesData[c.passageId]) {
+          passagesData[c.passageId].scores.push(c.score);
+        }
+      });
+
+      document.getElementById('analytics-students').textContent = studentEmails.length;
+      const avgScore = allCompletions.length ? Math.round(allCompletions.reduce((sum, c) => sum + c.score, 0) / allCompletions.length) : 0;
+      document.getElementById('analytics-avg-score').textContent = avgScore + '%';
+      document.getElementById('analytics-completions').textContent = allCompletions.length;
+
+      const passagesList = document.getElementById('analytics-passages');
+      if (Object.keys(passagesData).length === 0) {
+        passagesList.innerHTML = '<p class="text-blue-800 text-center text-sm py-4">No data yet</p>';
+      } else {
+        passagesList.innerHTML = Object.entries(passagesData).map(([id, data]) => {
+          const avg = data.scores.length ? Math.round(data.scores.reduce((sum, s) => sum + s, 0) / data.scores.length) : 0;
+          return `
+            <div class="bg-white/20 rounded-lg p-3">
+              <p class="text-sm font-semibold text-blue-900">${escapeHtml(data.title)}</p>
+              <p class="text-xs text-blue-800 mt-1">Avg: ${avg}% • Students: ${data.scores.length}</p>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const studentDetail = document.getElementById('analytics-students-detail');
+      if (studentEmails.length === 0) {
+        studentDetail.innerHTML = '<p class="text-blue-800 text-center text-sm py-4">No students yet</p>';
+      } else {
+        studentDetail.innerHTML = studentEmails.map(email => {
+          const student = users[email];
+          const studentComp = completions[email] || [];
+          const avg = studentComp.length ? Math.round(studentComp.reduce((sum, c) => sum + c.score, 0) / studentComp.length) : 0;
+          const emotionEmojis = studentComp.map(c => c.emotion || '').filter(e => e).join(' ');
+          
+          return `
+            <div class="bg-white/20 rounded-lg p-3">
+              <p class="text-sm font-semibold text-blue-900">${escapeHtml(student.petName || student.name)}</p>
+              <p class="text-xs text-blue-800 mt-1">Email: ${escapeHtml(email)}</p>
+              <p class="text-xs text-blue-800 mt-1">Score: ${avg}% • Completed: ${studentComp.length} • Vocab: ${(student.vocabulary || []).length}</p>
+              ${emotionEmojis ? `<p class="text-xs text-blue-800 mt-1">Feeling: ${emotionEmojis}</p>` : ''}
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    // STUDENT DASHBOARD
+    function showStudentDashboard() {
+      document.getElementById('student-name').textContent = currentUser.name;
+      document.getElementById('student-pet-display').innerHTML = createPetSVG(currentUser.pet, 96, 'happy');
+      document.getElementById('pet-large').innerHTML = createPetSVG(currentUser.pet, 192, 'happy');
+      document.getElementById('pet-large-name').textContent = currentUser.petName || 'Your Pet';
+      document.getElementById('streak').textContent = currentUser.streak;
+      document.getElementById('student-dashboard').classList.remove('hidden');
+      
+      startRandomPopups();
+      
+      const greetings = [
+        "Ready to learn something amazing today?",
+        "Let's make today productive!",
+        "You've got this! Keep pushing!",
+        "I believe in you! Let's go!",
+        "Time to shine! Show what you can do!"
+      ];
+      const randomGreeting = greetings[Math.floor(Math.random() * greetings.length)];
+      document.getElementById('pet-message').textContent = randomGreeting;
+      
+      const existingTeacherInfo = document.getElementById('teacher-info-card');
+      if (existingTeacherInfo) {
+        existingTeacherInfo.remove();
+      }
+      
+      if (currentUser.teacherEmail) {
+        const teacher = users[currentUser.teacherEmail];
+        const teacherInfo = document.createElement('div');
+        teacherInfo.id = 'teacher-info-card';
+        teacherInfo.className = 'glass-card rounded-2xl p-4 mb-4 flex items-center gap-3';
+        const teacherAvatar = teacher.avatar;
+        teacherInfo.innerHTML = `
+          <div class="avatar-box" style="background-color: ${teacherAvatar.bg}33">
+            <span class="text-2xl">${teacherAvatar.symbol}</span>
+          </div>
+          <div>
+            <p class="text-sm text-blue-800">Your Teacher</p>
+            <p class="font-semibold text-blue-900">${escapeHtml(teacher.name)}</p>
+          </div>
+        `;
+        const dashboard = document.getElementById('student-dashboard');
+        const header = dashboard.querySelector('.glass-card:first-child');
+        header.insertAdjacentElement('afterend', teacherInfo);
+      }
+      
+      renderStudentPassages();
+      updateStudentStats();
+    }
+
+    function renderStudentPassages() {
+      const grid = document.getElementById('student-passages');
+      
+      let allPassages = [];
+      if (currentUser.teacherEmail) {
+        allPassages = Object.values(passages).filter(p => p.teacher === currentUser.teacherEmail);
+      } else {
+        allPassages = Object.values(passages);
+      }
+
+      const today = new Date().toISOString().split('T')[0];
+      const availablePassages = allPassages.filter(p => p.date <= today);
+      const upcomingPassages = allPassages.filter(p => p.date > today);
+      
+      if (availablePassages.length === 0 && upcomingPassages.length === 0) {
+        grid.innerHTML = '<p class="text-blue-800 text-center py-8 col-span-full">No passages available yet</p>';
+        return;
+      }
+
+      let html = '';
+
+      html += availablePassages.map(p => {
+        const done = completions[currentUser.email]?.some(c => c.passageId === p.id);
+        return `
+          <div onclick="openPassage('${p.id}')" class="cloud-card p-6 cursor-pointer hover:scale-105 transition-all ${done ? 'border-green-600/80' : ''}">
+            <h4 class="font-semibold text-blue-900 mb-2">${done ? '✅' : '☁️'} ${escapeHtml(p.title)}</h4>
+            <p class="text-sm text-blue-800">${p.date}</p>
+          </div>
+        `;
+      }).join('');
+
+      html += upcomingPassages.map(p => `
+        <div class="cloud-card p-6 opacity-60 cursor-not-allowed">
+          <h4 class="font-semibold text-blue-800/60 mb-2">🔒 ${escapeHtml(p.title)}</h4>
+          <p class="text-sm text-blue-700/40">${p.date}</p>
+          <p class="text-xs text-blue-700/30 mt-3">Coming soon</p>
+        </div>
+      `).join('');
+
+      grid.innerHTML = html || '<p class="text-blue-800 text-center py-8 col-span-full">No passages available yet</p>';
+    }
+
+    function switchStudentTab(tab) {
+      document.querySelectorAll('.student-tab').forEach(t => {
+        t.classList.toggle('bg-sky-300/50', t.dataset.tab === tab);
+        t.classList.toggle('bg-white/30', t.dataset.tab !== tab);
+      });
+      document.querySelectorAll('.student-tab-content').forEach(c => c.classList.add('hidden'));
+      document.getElementById(tab + '-tab-student').classList.remove('hidden');
+      
+      const userCompletions = completions[currentUser.email] || [];
+      const avgScore = userCompletions.length ? Math.round(userCompletions.reduce((sum, c) => sum + c.score, 0) / userCompletions.length) : 0;
+      let emotion = 'happy';
+      if (avgScore >= 80) emotion = 'excited';
+      else if (avgScore >= 60) emotion = 'thinking';
+      else if (avgScore > 0) emotion = 'encouraging';
+      
+      document.getElementById('pet-large').innerHTML = createPetSVG(currentUser.pet, 192, emotion);
+      
+      const tabMessages = {
+        passages: ["Let's tackle these passages!", "Time to expand your knowledge!", "Read, learn, and grow!"],
+        pet: ["Your loyal companion awaits!", "Your pet believes in you!", "Meet your study buddy!"],
+        progress: ["Check out how far you've come!", "You're making amazing progress!", "Look at those achievements!"],
+        vocabulary: ["Look at your growing vocabulary!", "Words are power!", "Every word is a victory!"]
+      };
+      
+      const messages = tabMessages[tab] || ["Let's go!"];
+      const randomMsg = messages[Math.floor(Math.random() * messages.length)];
+      document.getElementById('pet-message').textContent = randomMsg;
+      
+      if (tab === 'progress') updateStudentStats();
+      if (tab === 'vocabulary') renderVocabulary();
+    }
+
+    function openPassage(id) {
+      const passage = passages[id];
+      if (!passage) return;
+
+      const userCompletions = completions[currentUser.email] || [];
+      const alreadyDone = userCompletions.find(c => c.passageId === id);
+
+      currentPassage = passage;
+      currentAnswers = {};
+
+      document.getElementById('modal-title').textContent = passage.title;
+      
+      let content = escapeHtml(passage.content);
+      Object.keys(passage.words).forEach(word => {
+        const regex = new RegExp(`\\b(${word})\\b`, 'gi');
+        content = content.replace(regex, `<span class="unfamiliar-word" onclick="showWordTooltip('${escapeHtml(word)}', '${escapeHtml(passage.words[word])}')">\$1</span>`);
+      });
+      document.getElementById('modal-content').innerHTML = content.replace(/\n/g, '<br>');
+
+      if (passage.media) {
+        const mediaEl = document.getElementById('modal-media');
+        mediaEl.classList.remove('hidden');
+        if (passage.media.includes('.mp4') || passage.media.includes('video')) {
+          document.getElementById('modal-video').src = passage.media;
+          document.getElementById('modal-video').classList.remove('hidden');
+          document.getElementById('modal-img').classList.add('hidden');
+        } else {
+          document.getElementById('modal-img').src = passage.media;
+          document.getElementById('modal-img').classList.remove('hidden');
+          document.getElementById('modal-video').classList.add('hidden');
+        }
+      }
+
+      const questionEl = document.getElementById('modal-questions');
+      document.getElementById('submit-btn').classList.remove('hidden');
+      document.getElementById('results').classList.add('hidden');
+
+      if (alreadyDone) {
+        questionEl.innerHTML = passage.questions.map((q, i) => {
+          const studentAnswer = alreadyDone.answers ? alreadyDone.answers[i] : null;
+          const isCorrect = studentAnswer === q.correct;
+          return `
+            <div class="bg-white/20 rounded-xl p-4">
+              <p class="font-semibold mb-3 text-blue-900">${i + 1}. ${escapeHtml(q.q)}</p>
+              <div class="grid grid-cols-2 gap-2">
+                ${['a', 'b', 'c', 'd'].map((opt, j) => {
+                  const letter = opt.toUpperCase();
+                  const correctAnswer = letter === q.correct;
+                  const wasStudentAnswer = letter === studentAnswer;
+                  let bgClass = 'bg-white/10 border border-white/20';
+                  
+                  if (correctAnswer) {
+                    bgClass = 'bg-green-500/40 border border-green-600';
+                  } else if (wasStudentAnswer && !isCorrect) {
+                    bgClass = 'bg-red-500/40 border border-red-600';
+                  }
+                  
+                  return `
+                    <div class="text-left px-4 py-2 rounded-lg ${bgClass} text-sm text-blue-900 font-semibold">
+                      <strong>${letter}.</strong> ${escapeHtml(q[opt])}
+                      ${correctAnswer ? ' ✓' : ''}
+                      ${wasStudentAnswer && !isCorrect ? ' ✗' : ''}
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+              ${!isCorrect ? `<p class="text-xs text-orange-700 mt-2 font-semibold">Correct answer: <strong>${q.correct}</strong></p>` : ''}
+            </div>
+          `;
+        }).join('');
+        
+        document.getElementById('submit-btn').classList.add('hidden');
+        document.getElementById('results').classList.remove('hidden');
+        document.getElementById('result-score').innerHTML = `<span class="${alreadyDone.score >= 70 ? 'text-green-600' : 'text-orange-600'}">${alreadyDone.score}%</span>`;
+        const petEmotion = alreadyDone.score >= 70 ? '🤩' : '🤔';
+        document.getElementById('result-message').innerHTML = `${petEmotion} You scored <strong>${alreadyDone.score}%</strong> before!`;
+      } else {
+        questionEl.innerHTML = passage.questions.map((q, i) => `
+          <div class="bg-white/20 rounded-xl p-4">
+            <p class="font-semibold mb-3 text-blue-900">${i + 1}. ${escapeHtml(q.q)}</p>
+            <div class="grid grid-cols-2 gap-2">
+              ${['a', 'b', 'c', 'd'].map((opt, j) => {
+                const letter = opt.toUpperCase();
+                return `
+                  <button onclick="selectAnswer(${i}, '${letter}')" id="ans-${i}-${letter}" class="answer-btn text-left px-4 py-2 rounded-lg bg-white/10 hover:bg-white/25 border border-white/20 transition-all text-sm text-blue-900 font-semibold">
+                    <strong>${letter}.</strong> ${escapeHtml(q[opt])}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `).join('');
+      }
+
+      document.getElementById('passage-modal').classList.remove('hidden');
+    }
+
+    function closePassageModal() {
+      document.getElementById('passage-modal').classList.add('hidden');
+      document.getElementById('submit-btn').classList.remove('hidden');
+      document.getElementById('results').classList.add('hidden');
+      currentPassage = null;
+      currentAnswers = {};
+    }
+
+    function selectAnswer(qIdx, ans) {
+      currentAnswers[qIdx] = ans;
+      ['A', 'B', 'C', 'D'].forEach(letter => {
+        const btn = document.getElementById(`ans-${qIdx}-${letter}`);
+        if (ans === letter) {
+          btn.classList.add('bg-sky-300/40', 'border-blue-700');
+          btn.classList.remove('bg-white/10', 'border-white/20');
+        } else {
+          btn.classList.remove('bg-sky-300/40', 'border-blue-700');
+          btn.classList.add('bg-white/10', 'border-white/20');
+        }
+      });
+    }
+
+    function showWordTooltip(word, meaning) {
+      const tooltip = document.getElementById('word-tooltip');
+      tooltip.innerHTML = `<p>${word}</p><p>${meaning}</p><button onclick="addToVocabulary('${escapeHtml(word)}', '${escapeHtml(meaning)}')" class="mt-3 px-4 py-2 bg-blue-700 text-white rounded-full text-xs hover:bg-blue-800 transition-all font-semibold">Add to Vocabulary</button>`;
+      tooltip.style.left = '50%';
+      tooltip.style.top = '50%';
+      tooltip.style.transform = 'translate(-50%, -50%)';
+      tooltip.classList.remove('hidden');
+    }
+
+    function hideWordTooltip() {
+      document.getElementById('word-tooltip').classList.add('hidden');
+    }
+
+    function addToVocabulary(word, meaning) {
+      if (!currentUser.vocabulary.some(v => typeof v === 'string' ? v === word : v.word === word)) {
+        currentUser.vocabulary.push({ word, meaning });
+      }
+      saveUsers();
+      document.getElementById('word-tooltip').classList.add('hidden');
+      updateStudentStats();
+      renderVocabulary();
+    }
+
+    function submitAnswers() {
+      if (Object.keys(currentAnswers).length !== currentPassage.questions.length) return;
+
+      let correct = 0;
+      currentPassage.questions.forEach((q, i) => {
+        if (currentAnswers[i] === q.correct) correct++;
+      });
+
+      const score = Math.round((correct / currentPassage.questions.length) * 100);
+      const passageKey = currentUser.email;
+      if (!completions[passageKey]) completions[passageKey] = [];
+      completions[passageKey].push({ 
+        passageId: currentPassage.id, 
+        score,
+        answers: currentAnswers,
+        date: new Date().toISOString()
+      });
+
+      currentUser.streak += 1;
+      saveCompletions();
+      saveUsers();
+      document.getElementById('streak').textContent = currentUser.streak;
+
+      document.getElementById('modal-questions').innerHTML = '';
+      document.getElementById('submit-btn').classList.add('hidden');
+      document.getElementById('results').classList.remove('hidden');
+      document.getElementById('result-score').innerHTML = `<span class="${score >= 70 ? 'text-green-600' : 'text-orange-600'}">${score}%</span>`;
+      
+      const petEmotion = score >= 70 ? '🤩' : score >= 50 ? '😊' : '🤔';
+      document.getElementById('result-message').textContent = score >= 70 ? 'Excellent!' : 'Keep practicing!';
+
+      setTimeout(() => {
+        closePassageModal();
+        showEmotionModal(score);
+      }, 2000);
+    }
+
+    function showEmotionModal(score) {
+      let emotion = 'happy';
+      if (score >= 80) emotion = 'excited';
+      else if (score >= 60) emotion = 'thinking';
+      else if (score > 0) emotion = 'encouraging';
+      
+      document.getElementById('emotion-pet').innerHTML = createPetSVG(currentUser.pet, 128, emotion);
+      
+      const excellentMessages = [
+        "You're absolutely crushing it! Keep shining!",
+        "Perfect score energy! You're unstoppable!",
+        "Amazing work! This is what dedication looks like!",
+        "You're flying high! Keep up this momentum!",
+        "You're the champion! So proud of you!"
+      ];
+      
+      const goodMessages = [
+        "Great effort! You're getting stronger every day!",
+        "You're growing! Keep working hard!",
+        "Nice job! You're on the right track!",
+        "Creative thinking! You've got this!",
+        "Hot streak coming up! Keep pushing!"
+      ];
+      
+      const encouragingMessages = [
+        "Every attempt makes you smarter!",
+        "Learning is a journey! You're doing great!",
+        "Keep exploring! The next one will be better!",
+        "Growth takes time! Stay positive!",
+        "You're transforming into a stronger learner!"
+      ];
+      
+      let message;
+      if (score >= 80) {
+        message = excellentMessages[Math.floor(Math.random() * excellentMessages.length)];
+      } else if (score >= 60) {
+        message = goodMessages[Math.floor(Math.random() * goodMessages.length)];
+      } else {
+        message = encouragingMessages[Math.floor(Math.random() * encouragingMessages.length)];
+      }
+      
+      document.getElementById('emotion-modal').innerHTML = `
+        <div class="absolute inset-0 bg-black/40 backdrop-blur-sm"></div>
+        <div class="glass-card rounded-3xl p-8 max-w-md w-full text-center relative z-10">
+          <div id="emotion-pet" class="w-32 h-32 mx-auto mb-4 pet-bounce"></div>
+          <h3 class="font-display text-2xl mb-4 text-blue-950">How do you feel?</h3>
+          <p class="text-blue-800 mb-6 text-sm font-semibold">"${message}"</p>
+          <div class="flex justify-center gap-4 flex-wrap mb-6">
+            <button onclick="submitEmotion('😊')" class="text-4xl p-3 hover:scale-125 transition-transform">😊</button>
+            <button onclick="submitEmotion('🤔')" class="text-4xl p-3 hover:scale-125 transition-transform">🤔</button>
+            <button onclick="submitEmotion('😐')" class="text-4xl p-3 hover:scale-125 transition-transform">😐</button>
+            <button onclick="submitEmotion('😓')" class="text-4xl p-3 hover:scale-125 transition-transform">😓</button>
+            <button onclick="submitEmotion('🎉')" class="text-4xl p-3 hover:scale-125 transition-transform">🎉</button>
+          </div>
+          <p class="text-xs text-blue-800">Tell your pet how you're feeling!</p>
+        </div>
+      `;
+      document.getElementById('emotion-pet').innerHTML = createPetSVG(currentUser.pet, 128, emotion);
+      document.getElementById('emotion-modal').classList.remove('hidden');
+    }
+
+    function submitEmotion(emoji) {
+      if (!completions[currentUser.email]) completions[currentUser.email] = [];
+      const lastCompletion = completions[currentUser.email][completions[currentUser.email].length - 1];
+      if (lastCompletion) {
+        lastCompletion.emotion = emoji;
+      }
+      saveCompletions();
+      document.getElementById('emotion-modal').classList.add('hidden');
+      renderStudentPassages();
+    }
+
+    function updateStudentStats() {
+      const userCompletions = completions[currentUser.email] || [];
+      document.getElementById('completed-count').textContent = userCompletions.length;
+      
+      const avg = userCompletions.length ? Math.round(userCompletions.reduce((sum, c) => sum + c.score, 0) / userCompletions.length) : 0;
+      document.getElementById('avg-score').textContent = avg + '%';
+      document.getElementById('current-streak').textContent = currentUser.streak;
+      document.getElementById('vocab-learned').textContent = currentUser.vocabulary.length;
+
+      const progressMap = document.getElementById('progress-map');
+      const today = new Date().toISOString().split('T')[0];
+      const availablePassages = Object.values(passages).filter(p => p.date <= today);
+      const completedIds = userCompletions.map(c => c.passageId);
+
+      progressMap.innerHTML = availablePassages.slice(0, 12).map(p => `
+        <div class="${completedIds.includes(p.id) ? 'bg-yellow-400' : 'bg-gray-400'} w-12 h-12 rounded-full flex items-center justify-center text-lg transition-all font-semibold text-blue-950">
+          ${completedIds.includes(p.id) ? '☁️' : '🔒'}
+        </div>
+      `).join('');
+    }
+
+    function renderVocabulary() {
+      const list = document.getElementById('vocabulary-list');
+      if (currentUser.vocabulary.length === 0) {
+        list.innerHTML = '<p class="text-blue-800 text-center py-8">Learn new words from passages!</p>';
+        return;
+      }
+
+      list.innerHTML = currentUser.vocabulary.map(v => `
+        <div class="bg-white/20 rounded-xl p-4">
+          <p class="font-semibold text-blue-800">${typeof v === 'string' ? v : escapeHtml(v.word)}</p>
+          <p class="text-blue-800 text-sm mt-1">${typeof v === 'string' ? '' : escapeHtml(v.meaning)}</p>
+        </div>
+      `).join('');
+    }
+
+    function openRenameModal() {
+      document.getElementById('rename-pet-preview').innerHTML = createPetSVG(currentUser.pet, 96, 'happy');
+      document.getElementById('new-pet-name').value = currentUser.petName;
+      document.getElementById('rename-modal').classList.remove('hidden');
+    }
+
+    function closeRenameModal() {
+      document.getElementById('rename-modal').classList.add('hidden');
+    }
+
+    function savePetName() {
+      const newName = document.getElementById('new-pet-name').value.trim();
+      if (newName) {
+        currentUser.petName = newName;
+        saveUsers();
+        document.getElementById('pet-large-name').textContent = newName;
+        closeRenameModal();
+      }
+    }
+
+    function startRandomPopups() {
+      stopRandomPopups();
+      randomPopupInterval = setInterval(() => {
+        showRandomPetPopup();
+      }, 8000 + Math.random() * 7000);
+    }
+
+    function stopRandomPopups() {
+      if (randomPopupInterval) clearInterval(randomPopupInterval);
+    }
+
+    function showRandomPetPopup() {
+      if (!currentUser) return;
+
+      const userCompletions = completions[currentUser.email] || [];
+      const avgScore = userCompletions.length ? Math.round(userCompletions.reduce((sum, c) => sum + c.score, 0) / userCompletions.length) : 0;
+      let emotion = 'happy';
+      if (avgScore >= 80) emotion = 'excited';
+      else if (avgScore >= 60) emotion = 'thinking';
+      else if (avgScore > 0) emotion = 'encouraging';
+
+      const allPopupMessages = [
+        "Keep up the great work!",
+        "You're amazing!",
+        "Learning is awesome!",
+        "I believe in you!",
+        "Let's do this!",
+        "Stay focused!",
+        "You've got this!",
+        "Never give up!",
+        "Proud of you!",
+        "Keep shining!",
+        "Learning is fun!",
+        "You're so smart!",
+        "Keep going!",
+        "Be your best!",
+        "Stay positive!",
+        "Great job today!",
+        "Dream big!",
+        "You inspire me!",
+        "Just do it!",
+        "That's the spirit!"
+      ];
+
+      const randomMessage = allPopupMessages[Math.floor(Math.random() * allPopupMessages.length)];
+      const container = document.getElementById('pet-popup-container');
+      
+      const popup = document.createElement('div');
+      popup.className = 'glass-card rounded-2xl p-4 max-w-xs pet-popup shadow-2xl';
+      popup.innerHTML = `
+        <div class="flex gap-3 items-start">
+          <div class="w-16 h-16 flex-shrink-0">
+            ${createPetSVG(currentUser.pet, 64, emotion)}
+          </div>
+          <div class="flex-1">
+            <p class="font-display text-blue-950 text-sm font-semibold">${currentUser.petName || 'Your Pet'}</p>
+            <p class="text-blue-800 text-sm mt-1">${randomMessage}</p>
+          </div>
+          <button onclick="closePopup(this.closest('.glass-card'))" class="text-blue-900 hover:text-blue-950 text-lg flex-shrink-0">×</button>
+        </div>
+      `;
+      
+      container.appendChild(popup);
+      
+      setTimeout(() => {
+        if (popup.parentElement) {
+          popup.classList.add('exit');
+          setTimeout(() => popup.remove(), 500);
+        }
+      }, 4000);
+    }
+
+    function closePopup(popupEl) {
+      popupEl.classList.add('exit');
+      setTimeout(() => popupEl.remove(), 500);
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9ccf80ff77e88d0f',t:'MTc3MDkzNTE0OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
